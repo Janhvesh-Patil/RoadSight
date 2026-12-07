@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# ML artifacts
+runs/
+weights/
+*.pt
+*.onnx
+
+# Dataset
+dataset/
+datasets/
+
+# Java
+target/
+build/
+.gradle/
+
+# IDE
+.idea/
+.vscode/
