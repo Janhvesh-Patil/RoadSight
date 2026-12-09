@@ -1,0 +1,15 @@
+# Root directory containing train, val and test.
+# Replace this placeholder with your dataset location.
+path: /path/to/randomized_dataset
+
+# Dataset splits
+train: train/images
+val: val/images
+
+# Object detection classes
+names:
+  0: Longitudinal Crack
+  1: Transverse Crack
+  2: Alligator Crack
+  3: Other Corruption
+  4: Pothole

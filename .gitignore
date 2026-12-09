@@ -29,3 +29,6 @@ build/
 # IDE
 .idea/
 .vscode/
+
+# Local dataset configuration
+ml-service/data.yaml
