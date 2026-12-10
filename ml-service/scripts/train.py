@@ -4,7 +4,7 @@ from ultralytics import YOLO
 model = YOLO("yolov8n.pt")
 
 # Locate dataset configuration
-DATA_CONFIG = Path(__file__).resolve().parent / "data.yaml"
+DATA_CONFIG = Path(__file__).resolve().parent.parent / "data.yaml"
 
 # Train the model
 results = model.train(
