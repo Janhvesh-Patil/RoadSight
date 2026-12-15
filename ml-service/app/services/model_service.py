@@ -1,24 +1,12 @@
-from pathlib import Path
-
 from ultralytics import YOLO
 
-
-MODEL_PATH = (
-        Path(__file__).resolve().parents[2]
-        / "artifacts"
-        / "baseline_v1"
-        / "best.pt"
-)
-
+from app.core.config import settings
 
 def load_model() -> YOLO:
-    """Load the trained YOLO model from the local artifacts directory."""
-
-    if not MODEL_PATH.is_file():
+    """Load the trained YOLO model from the configured path."""
+    if not settings.model_path.is_file():
         raise FileNotFoundError(
-            f"Model checkpoint not found: {MODEL_PATH}"
+            f"Model checkpoint not found: {settings.model_path}"
         )
 
-    model = YOLO(str(MODEL_PATH))
-
-    return model
+    return YOLO(str(settings.model_path))

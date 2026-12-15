@@ -7,11 +7,10 @@ from app.schemas.prediction import (
     PredictionResponse,
 )
 
+from app.core.config import settings
+
 class InferenceError(Exception):
     """Raised when the object detection inference process fails."""
-
-CONFIDENCE_THRESHOLD = 0.25
-
 
 def predict_image(
         model: YOLO,
@@ -22,8 +21,8 @@ def predict_image(
     try:
         results = model.predict(
             source=image,
-            conf=CONFIDENCE_THRESHOLD,
-            device="cpu",
+            conf=settings.confidence_threshold,
+            device=settings.inference_device,
             verbose=False,
         )
     except Exception as exc:
@@ -44,6 +43,7 @@ def predict_image(
 
             detection = Detection(
                 class_id=class_id,
+
                 class_name=result.names[class_id],
                 confidence=confidence,
                 bbox=BoundingBox(

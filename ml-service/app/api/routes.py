@@ -14,13 +14,12 @@ from app.services.inference_service import (
     predict_image,
 )
 
+from app.core.config import settings
+
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
-
-MAX_FILE_SIZE = 10 * 1024 * 1024
-MAX_IMAGE_PIXELS = 20_000_000
 
 ALLOWED_CONTENT_TYPES = {
     "image/jpeg": "JPEG",
@@ -45,7 +44,7 @@ def predict(
             )
 
         # 2. Read upload with size limit
-        image_bytes = file.file.read(MAX_FILE_SIZE + 1)
+        image_bytes = file.file.read(settings.max_file_size + 1)
 
         if not image_bytes:
             raise HTTPException(
@@ -53,10 +52,13 @@ def predict(
                 detail="Uploaded image is empty.",
             )
 
-        if len(image_bytes) > MAX_FILE_SIZE:
+        if len(image_bytes) > settings.max_file_size:
             raise HTTPException(
                 status_code=413,
-                detail="Image exceeds the maximum upload size of 10 MB.",
+                detail=(
+                    f"Image exceeds the maximum upload size of "
+                    f"{settings.max_file_size / (1024 * 1024):g} MB."
+                ),
             )
 
         # 3. Verify an actual image format using Pillow
@@ -70,7 +72,7 @@ def predict(
 
                 image_width, image_height = pil_image.size
 
-                if image_width * image_height > MAX_IMAGE_PIXELS:
+                if image_width * image_height > settings.max_image_pixels:
                     raise HTTPException(
                         status_code=413,
                         detail="Image exceeds the maximum allowed dimensions.",
