@@ -32,3 +32,9 @@ build/
 
 # Local dataset configuration
 ml-service/data.yaml
+
+# Test and coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
