@@ -1,4 +1,9 @@
-# Python virtual environments
+
+# ==================================================
+# Python
+# ==================================================
+
+# Virtual environments
 .venv/
 venv/
 
@@ -11,30 +16,83 @@ __pycache__/
 .env.*
 !.env.example
 
-# ML artifacts
-runs/
-weights/
-*.pt
-*.onnx
-
-# Dataset
-dataset/
-datasets/
-
-# Java
-target/
-build/
-.gradle/
-
-# IDE
-.idea/
-.vscode/
-
-# Local dataset configuration
-ml-service/data.yaml
-
-# Test and coverage artifacts
+# Python test and coverage artifacts
+.pytest_cache/
 .coverage
 .coverage.*
 htmlcov/
-.pytest_cache/
+
+# ==================================================
+# Machine Learning
+# ==================================================
+
+# Model weights and exported models
+*.pt
+*.onnx
+
+# Training outputs
+runs/
+weights/
+
+# Datasets
+dataset/
+datasets/
+
+# Local dataset configuration
+/ml-service/data.yaml
+
+# ==================================================
+# Java / Maven / Gradle
+# ==================================================
+
+# Maven build output
+target/
+
+# Gradle build output
+build/
+.gradle/
+
+# Compiled Java files
+*.class
+
+# Generated backend help file
+/backend/HELP.md
+
+# Maven Wrapper JAR (not required by our script-only wrapper)
+/backend/.mvn/wrapper/maven-wrapper.jar
+
+# ==================================================
+# IDEs and editors
+# ==================================================
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse / Spring Tool Suite
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/backend/nbproject/private/
+/backend/nbbuild/
+/backend/dist/
+/backend/nbdist/
+/backend/.nb-gradle/
+
+# ==================================================
+# Operating system
+# ==================================================
+
+.DS_Store
+Thumbs.db
