@@ -45,7 +45,7 @@ class GlobalExceptionHandlerTest {
                 .handleUnexpectedException(exception, request)
                 .getBody();
 
-        assert responseBody != null;
+        assertNotNull(responseBody);
         assertNotNull(responseBody.timestamp());
         assertEquals(500, responseBody.status());
         assertEquals("Internal Server Error", responseBody.error());
