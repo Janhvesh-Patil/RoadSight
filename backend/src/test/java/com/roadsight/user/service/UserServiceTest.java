@@ -21,7 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+public class UserServiceTest {
 
     @Mock
     private UserRepository userRepository;
@@ -33,7 +33,7 @@ class UserServiceTest {
     private UserService userService;
 
     @Test
-    void shouldRegisterUserSuccessfully() {
+    public void shouldRegisterUserSuccessfully() {
         // Arrange
         RegisterUserRequest request = new RegisterUserRequest(
                 "testuser",
@@ -81,7 +81,7 @@ class UserServiceTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenUsernameExists() {
+    public void shouldThrowExceptionWhenUsernameExists() {
         // Arrange
         RegisterUserRequest request = new RegisterUserRequest(
                 "existinguser",
@@ -108,7 +108,7 @@ class UserServiceTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenEmailExists() {
+    public void shouldThrowExceptionWhenEmailExists() {
         // Arrange
         RegisterUserRequest request = new RegisterUserRequest(
                 "newuser",
@@ -137,7 +137,7 @@ class UserServiceTest {
     }
 
     @Test
-    void shouldRegisterUserWithoutPhoneNumber() {
+    public void shouldRegisterUserWithoutPhoneNumber() {
         // Arrange
         RegisterUserRequest request = new RegisterUserRequest(
                 "testuser",
