@@ -55,7 +55,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldSaveAndFindUserByUsername() {
+    public void shouldSaveAndFindUserByUsername() {
 
         //Arrange
         String username = "repo_" + UUID.randomUUID().toString().replace("-", "");
@@ -85,7 +85,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldFindUserByEmail() {
+    public void shouldFindUserByEmail() {
         //Arrange
         String username = "repo_" + UUID.randomUUID().toString().replace("-", "");
         String email = username + "@roadsight.test";
@@ -114,7 +114,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldReturnEmptyWhenUsernameDoesNotExist() {
+    public void shouldReturnEmptyWhenUsernameDoesNotExist() {
         String username = "repo_" + UUID.randomUUID().toString().replace("-", "");
 
         Optional<User> foundUser = userRepository.findByUsername(username);
@@ -123,7 +123,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldReturnEmptyWhenEmailDoesNotExist() {
+    public void shouldReturnEmptyWhenEmailDoesNotExist() {
         String email = "repo_" +
                 UUID.randomUUID().toString().replace("-", "") +
                 "@roadsight.test";
@@ -134,7 +134,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldReflectUsernameExistenceBeforeAndAfterSave() {
+    public void shouldReflectUsernameExistenceBeforeAndAfterSave() {
         String username = "repo_" + UUID.randomUUID().toString().replace("-", "");
         assertFalse(userRepository.existsByUsername(username));
         User user = new User(
@@ -148,7 +148,7 @@ public class UserRepositoryTest {
     }
 
     @Test
-    void shouldReflectEmailExistenceBeforeAndAfterSave() {
+    public void shouldReflectEmailExistenceBeforeAndAfterSave() {
         String username = "repo_" + UUID.randomUUID().toString().replace("-", "");
         String email = username + "@roadsight.test";
         assertFalse(userRepository.existsByEmail(email));
